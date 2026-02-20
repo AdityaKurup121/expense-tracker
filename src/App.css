@@ -4,10 +4,20 @@
   box-sizing: border-box;
 }
 
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: #f5e6d3;
   min-height: 100vh;
+  transition: background 0.3s ease;
+}
+
+body.dark-mode {
+  background: #1a1a1a;
 }
 
 .app-container {
@@ -22,18 +32,68 @@ body {
   color: #1a1a1a;
   margin-bottom: 40px;
   padding: 30px 0;
+  transition: color 0.3s ease;
 }
 
-.app-header h1 {
+.app-container.dark-mode .app-header {
+  color: #f5f5f5;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: center;
+  flex: 1;
+}
+
+.header-logo h1 {
   font-size: 3em;
   margin-bottom: 10px;
-  text-shadow: none;
   font-weight: 700;
+  margin: 0;
 }
 
-.app-header p {
+.header-logo p {
   font-size: 1.2em;
   opacity: 0.9;
+  margin: 0;
+}
+
+.theme-toggle-btn {
+  background: transparent;
+  border: 2px solid #2c3e50;
+  padding: 10px 15px;
+  border-radius: 50px;
+  font-size: 1.5em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-container.dark-mode .theme-toggle-btn {
+  border-color: #f5f5f5;
+  color: #f5f5f5;
+}
+
+.theme-toggle-btn:hover {
+  transform: scale(1.1);
+  background: rgba(44, 62, 80, 0.1);
+}
+
+.app-container.dark-mode .theme-toggle-btn:hover {
+  background: rgba(245, 245, 245, 0.1);
 }
 
 .app-logo {
@@ -73,7 +133,13 @@ body {
   border-radius: 12px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
   text-align: center;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.app-container.dark-mode .summary-card {
+  background: #2d2d2d;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  color: #f5f5f5;
 }
 
 .summary-card:hover {
@@ -114,18 +180,83 @@ body {
   color: #c0392b;
 }
 
+/* Charts Section */
+.charts-section {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.app-container.dark-mode .charts-section {
+  background: #2d2d2d;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  color: #f5f5f5;
+}
+
+.charts-section h2 {
+  color: #333;
+  margin-bottom: 25px;
+  font-size: 1.8em;
+}
+
+.app-container.dark-mode .charts-section h2 {
+  color: #f5f5f5;
+}
+
+.charts-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 30px;
+}
+
+.chart-wrapper {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+.app-container.dark-mode .chart-wrapper {
+  background: #1a1a1a;
+  color: #f5f5f5;
+}
+
+.chart-wrapper h3 {
+  color: #333;
+  margin-bottom: 15px;
+  text-align: center;
+  font-size: 1.2em;
+}
+
+.app-container.dark-mode .chart-wrapper h3 {
+  color: #f5f5f5;
+}
+
 /* Form Section */
 .form-section {
   background: white;
   padding: 30px;
   border-radius: 12px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.app-container.dark-mode .form-section {
+  background: #2d2d2d;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  color: #f5f5f5;
 }
 
 .form-section h2 {
   color: #333;
   margin-bottom: 25px;
   font-size: 1.8em;
+}
+
+.app-container.dark-mode .form-section h2 {
+  color: #f5f5f5;
 }
 
 form {
@@ -147,14 +278,27 @@ form {
   font-size: 0.95em;
 }
 
+.app-container.dark-mode .form-group label {
+  color: #f5f5f5;
+}
+
 .form-group input,
 .form-group select {
   padding: 12px 15px;
   border: 2px solid #e0e0e0;
   border-radius: 8px;
   font-size: 1em;
-  transition: border-color 0.3s ease;
+  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
   font-family: inherit;
+  background: white;
+  color: #333;
+}
+
+.app-container.dark-mode .form-group input,
+.app-container.dark-mode .form-group select {
+  background: #1a1a1a;
+  color: #f5f5f5;
+  border-color: #444;
 }
 
 .form-group input:focus,
@@ -193,12 +337,23 @@ form {
   padding: 30px;
   border-radius: 12px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.app-container.dark-mode .transactions-section {
+  background: #2d2d2d;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  color: #f5f5f5;
 }
 
 .transactions-section h2 {
   color: #333;
   margin-bottom: 25px;
   font-size: 1.8em;
+}
+
+.app-container.dark-mode .transactions-section h2 {
+  color: #f5f5f5;
 }
 
 .transactions-list {
@@ -219,13 +374,25 @@ form {
   border-radius: 10px;
 }
 
+.app-container.dark-mode .transactions-list::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
 .transactions-list::-webkit-scrollbar-thumb {
   background: #bdc3c7;
   border-radius: 10px;
 }
 
+.app-container.dark-mode .transactions-list::-webkit-scrollbar-thumb {
+  background: #555;
+}
+
 .transactions-list::-webkit-scrollbar-thumb:hover {
   background: #95a5a6;
+}
+
+.app-container.dark-mode .transactions-list::-webkit-scrollbar-thumb:hover {
+  background: #777;
 }
 
 .transaction-item {
@@ -237,6 +404,11 @@ form {
   border-radius: 8px;
   background: #f9f9f9;
   transition: all 0.3s ease;
+}
+
+.app-container.dark-mode .transaction-item {
+  background: #1a1a1a;
+  color: #f5f5f5;
 }
 
 .transaction-item.income {
@@ -258,9 +430,17 @@ form {
   font-size: 1.1em;
 }
 
+.app-container.dark-mode .transaction-info h4 {
+  color: #f5f5f5;
+}
+
 .transaction-type {
   color: #999;
   font-size: 0.9em;
+}
+
+.app-container.dark-mode .transaction-type {
+  color: #bbb;
 }
 
 .transaction-amount {
@@ -305,17 +485,35 @@ form {
   font-size: 1.1em;
 }
 
+.app-container.dark-mode .no-transactions {
+  color: #bbb;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
-  .app-header h1 {
+  .header-logo {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .header-logo h1 {
     font-size: 2em;
   }
 
-  .app-header p {
+  .header-logo p {
     font-size: 1em;
   }
 
+  .header-top {
+    flex-direction: column;
+    gap: 20px;
+  }
+
   form {
+    grid-template-columns: 1fr;
+  }
+
+  .charts-container {
     grid-template-columns: 1fr;
   }
 

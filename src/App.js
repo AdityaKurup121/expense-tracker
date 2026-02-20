@@ -1,11 +1,34 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './App.css';
+import {
+  PieChart,
+  Pie,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  Cell,
+} from 'recharts';
 
 function App() {
   const [transactions, setTransactions] = useState([]);
   const [description, setDescription] = useState('');
   const [amount, setAmount] = useState('');
   const [type, setType] = useState('income');
+  const [darkMode, setDarkMode] = useState(false);
+
+  // Update document body class for dark mode
+  useEffect(() => {
+    if (darkMode) {
+      document.body.classList.add('dark-mode');
+    } else {
+      document.body.classList.remove('dark-mode');
+    }
+  }, [darkMode]);
 
   // Handle adding a new transaction
   const handleAddTransaction = (e) => {
@@ -56,11 +79,24 @@ function App() {
   const balance = totalIncome - totalExpenses;
 
   return (
-    <div className="app-container">
+    <div className={`app-container ${darkMode ? 'dark-mode' : ''}`}>
       <div className="app-header">
-        <img src="/bull.png" alt="Expense Tracker Logo" className="app-logo" />
-        <h1>Expense Tracker</h1>
-        <p>Track your income and expenses efficiently</p>
+        <div className="header-top">
+          <div className="header-logo">
+            <img src="/bull.png" alt="Expense Tracker Logo" className="app-logo" />
+            <div>
+              <h1>Expense Tracker</h1>
+              <p>Track your income and expenses efficiently</p>
+            </div>
+          </div>
+          <button
+            className="theme-toggle-btn"
+            onClick={() => setDarkMode(!darkMode)}
+            title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          >
+            {darkMode ? '☀️' : '🌙'}
+          </button>
+        </div>
       </div>
 
       <div className="main-content">
@@ -81,6 +117,60 @@ function App() {
             <p className="negative">₹{totalExpenses.toFixed(2)}</p>
           </div>
         </div>
+
+        {/* Charts Section */}
+        {transactions.length > 0 && (
+          <div className="charts-section">
+            <h2>Analytics</h2>
+            <div className="charts-container">
+              {/* Pie Chart */}
+              <div className="chart-wrapper">
+                <h3>Income vs Expense</h3>
+                <ResponsiveContainer width="100%" height={300}>
+                  <PieChart>
+                    <Pie
+                      data={[
+                        { name: 'Income', value: totalIncome },
+                        { name: 'Expense', value: totalExpenses },
+                      ]}
+                      cx="50%"
+                      cy="50%"
+                      labelLine={false}
+                      label={({ name, value }) => `${name}: ₹${value.toFixed(0)}`}
+                      outerRadius={80}
+                      fill="#8884d8"
+                      dataKey="value"
+                    >
+                      <Cell fill={darkMode ? '#27ae60' : '#27ae60'} />
+                      <Cell fill={darkMode ? '#e67e22' : '#e67e22'} />
+                    </Pie>
+                    <Tooltip formatter={(value) => `₹${value.toFixed(2)}`} />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+
+              {/* Bar Chart */}
+              <div className="chart-wrapper">
+                <h3>Summary</h3>
+                <ResponsiveContainer width="100%" height={300}>
+                  <BarChart
+                    data={[
+                      { name: 'Income', amount: totalIncome },
+                      { name: 'Expense', amount: totalExpenses },
+                      { name: 'Balance', amount: balance },
+                    ]}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="name" />
+                    <YAxis />
+                    <Tooltip formatter={(value) => `₹${value.toFixed(2)}`} />
+                    <Bar dataKey="amount" fill="#2c3e50" />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Form Section */}
         <div className="form-section">
