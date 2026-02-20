@@ -199,6 +199,7 @@ body.dark-mode {
   color: #333;
   margin-bottom: 25px;
   font-size: 1.8em;
+  font-weight: 700;
 }
 
 .app-container.dark-mode .charts-section h2 {
@@ -209,25 +210,37 @@ body.dark-mode {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
   gap: 30px;
+  margin-top: 20px;
 }
 
 .chart-wrapper {
-  background: #f9f9f9;
-  padding: 20px;
-  border-radius: 8px;
-  transition: background 0.3s ease;
+  background: linear-gradient(135deg, #f9f9f9 0%, #ffffff 100%);
+  padding: 25px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .app-container.dark-mode .chart-wrapper {
-  background: #1a1a1a;
-  color: #f5f5f5;
+  background: linear-gradient(135deg, #1a1a1a 0%, #252525 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.chart-wrapper:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.app-container.dark-mode .chart-wrapper:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
 .chart-wrapper h3 {
-  color: #333;
-  margin-bottom: 15px;
+  color: #2c3e50;
+  margin-bottom: 20px;
   text-align: center;
   font-size: 1.2em;
+  font-weight: 600;
 }
 
 .app-container.dark-mode .chart-wrapper h3 {
@@ -346,14 +359,73 @@ form {
   color: #f5f5f5;
 }
 
+.transactions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
 .transactions-section h2 {
   color: #333;
-  margin-bottom: 25px;
   font-size: 1.8em;
+  margin: 0;
+  font-weight: 700;
 }
 
 .app-container.dark-mode .transactions-section h2 {
   color: #f5f5f5;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 10px 18px;
+  border: 2px solid #ddd;
+  background: white;
+  color: #333;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95em;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.app-container.dark-mode .filter-btn {
+  background: #1a1a1a;
+  color: #f5f5f5;
+  border-color: #444;
+}
+
+.filter-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.app-container.dark-mode .filter-btn:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.filter-btn.active {
+  background: #2c3e50;
+  color: white;
+  border-color: #2c3e50;
+}
+
+.filter-btn.income-filter.active {
+  background: #27ae60;
+  border-color: #27ae60;
+}
+
+.filter-btn.expense-filter.active {
+  background: #e74c3c;
+  border-color: #e74c3c;
 }
 
 .transactions-list {
@@ -507,6 +579,21 @@ form {
   .header-top {
     flex-direction: column;
     gap: 20px;
+  }
+
+  .transactions-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-buttons {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .filter-btn {
+    flex: 1;
+    text-align: center;
   }
 
   form {

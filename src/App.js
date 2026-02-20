@@ -19,6 +19,7 @@ function App() {
   const [amount, setAmount] = useState('');
   const [type, setType] = useState('income');
   const [darkMode, setDarkMode] = useState(false);
+  const [filterType, setFilterType] = useState('all'); // New filter state
 
   // Update document body class for dark mode
   useEffect(() => {
@@ -28,6 +29,12 @@ function App() {
       document.body.classList.remove('dark-mode');
     }
   }, [darkMode]);
+
+  // Filter transactions based on selected type
+  const filteredTransactions = transactions.filter((t) => {
+    if (filterType === 'all') return true;
+    return t.type === filterType;
+  });
 
   // Handle adding a new transaction
   const handleAddTransaction = (e) => {
@@ -77,6 +84,22 @@ function App() {
 
   const balance = totalIncome - totalExpenses;
 
+  // Calculate filtered totals for charts
+  const filteredIncome = filteredTransactions
+    .filter(t => t.type === 'income')
+    .reduce((sum, t) => sum + t.amount, 0);
+
+  const filteredExpenses = filteredTransactions
+    .filter(t => t.type === 'expense')
+    .reduce((sum, t) => sum + t.amount, 0);
+
+  // Chart data
+  const barChartData = [
+    { name: 'Income', amount: filteredIncome, fill: '#27ae60' },
+    { name: 'Expense', amount: filteredExpenses, fill: '#e74c3c' },
+    { name: 'Balance', amount: filteredIncome - filteredExpenses, fill: '#3498db' },
+  ];
+
   return (
     <div className={`app-container ${darkMode ? 'dark-mode' : ''}`}>
       <div className="app-header">
@@ -118,52 +141,77 @@ function App() {
         </div>
 
         {/* Charts Section */}
-        {transactions.length > 0 && (
+        {filteredTransactions.length > 0 && (
           <div className="charts-section">
-            <h2>Analytics</h2>
+            <h2>📊 Analytics</h2>
             <div className="charts-container">
               {/* Pie Chart */}
               <div className="chart-wrapper">
-                <h3>Income vs Expense</h3>
-                <ResponsiveContainer width="100%" height={300}>
+                <h3>Income vs Expense Ratio</h3>
+                <ResponsiveContainer width="100%" height={350}>
                   <PieChart>
                     <Pie
                       data={[
-                        { name: 'Income', value: totalIncome },
-                        { name: 'Expense', value: totalExpenses },
+                        { name: 'Income', value: filteredIncome, fill: '#27ae60' },
+                        { name: 'Expense', value: filteredExpenses, fill: '#e74c3c' },
                       ]}
                       cx="50%"
                       cy="50%"
-                      labelLine={false}
-                      label={({ name, value }) => `${name}: ₹${value.toFixed(0)}`}
-                      outerRadius={80}
-                      fill="#8884d8"
+                      labelLine={true}
+                      label={({ name, value, percent }) => 
+                        value > 0 ? `${name}: ₹${value.toFixed(0)} (${(percent * 100).toFixed(0)}%)` : null
+                      }
+                      outerRadius={100}
+                      innerRadius={50}
                       dataKey="value"
+                      animationBegin={0}
+                      animationDuration={800}
                     >
-                      <Cell fill={darkMode ? '#27ae60' : '#27ae60'} />
-                      <Cell fill={darkMode ? '#e67e22' : '#e67e22'} />
+                      <Cell fill="#27ae60" />
+                      <Cell fill="#e74c3c" />
                     </Pie>
-                    <Tooltip formatter={(value) => `₹${value.toFixed(2)}`} />
+                    <Tooltip 
+                      formatter={(value) => `₹${value.toFixed(2)}`}
+                      contentStyle={{
+                        backgroundColor: darkMode ? '#2d2d2d' : 'white',
+                        border: 'none',
+                        borderRadius: '8px',
+                        color: darkMode ? '#f5f5f5' : '#333',
+                      }}
+                    />
                   </PieChart>
                 </ResponsiveContainer>
               </div>
 
               {/* Bar Chart */}
               <div className="chart-wrapper">
-                <h3>Summary</h3>
-                <ResponsiveContainer width="100%" height={300}>
+                <h3>Summary Overview</h3>
+                <ResponsiveContainer width="100%" height={350}>
                   <BarChart
-                    data={[
-                      { name: 'Income', amount: totalIncome },
-                      { name: 'Expense', amount: totalExpenses },
-                      { name: 'Balance', amount: balance },
-                    ]}
+                    data={barChartData}
+                    margin={{ top: 20, right: 30, left: 0, bottom: 20 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="name" />
-                    <YAxis />
-                    <Tooltip formatter={(value) => `₹${value.toFixed(2)}`} />
-                    <Bar dataKey="amount" fill="#2c3e50" />
+                    <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? '#444' : '#ddd'} />
+                    <XAxis dataKey="name" stroke={darkMode ? '#999' : '#666'} />
+                    <YAxis stroke={darkMode ? '#999' : '#666'} />
+                    <Tooltip 
+                      formatter={(value) => `₹${value.toFixed(2)}`}
+                      contentStyle={{
+                        backgroundColor: darkMode ? '#2d2d2d' : 'white',
+                        border: 'none',
+                        borderRadius: '8px',
+                        color: darkMode ? '#f5f5f5' : '#333',
+                      }}
+                    />
+                    <Bar 
+                      dataKey="amount" 
+                      radius={[8, 8, 0, 0]}
+                      animationDuration={800}
+                    >
+                      {barChartData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.fill} />
+                      ))}
+                    </Bar>
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -219,12 +267,37 @@ function App() {
 
         {/* Transaction List Section */}
         <div className="transactions-section">
-          <h2>Transactions</h2>
+          <div className="transactions-header">
+            <h2>Transactions</h2>
+            <div className="filter-buttons">
+              <button
+                className={`filter-btn ${filterType === 'all' ? 'active' : ''}`}
+                onClick={() => setFilterType('all')}
+              >
+                All
+              </button>
+              <button
+                className={`filter-btn income-filter ${filterType === 'income' ? 'active' : ''}`}
+                onClick={() => setFilterType('income')}
+              >
+                ➕ Income
+              </button>
+              <button
+                className={`filter-btn expense-filter ${filterType === 'expense' ? 'active' : ''}`}
+                onClick={() => setFilterType('expense')}
+              >
+                ➖ Expense
+              </button>
+            </div>
+          </div>
+
           {transactions.length === 0 ? (
             <p className="no-transactions">No transactions yet. Add one to get started!</p>
+          ) : filteredTransactions.length === 0 ? (
+            <p className="no-transactions">No transactions found for the selected filter.</p>
           ) : (
             <div className="transactions-list">
-              {transactions.map((transaction) => (
+              {filteredTransactions.map((transaction) => (
                 <div
                   key={transaction.id}
                   className={`transaction-item ${transaction.type}`}
